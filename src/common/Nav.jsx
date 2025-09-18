@@ -1,4 +1,5 @@
 import React, { Component } from 'react'
+import { BrowserRouter as Router, Route, Routes, Link } from "react-router-dom";
 
 class Nav extends Component {
   render() {
@@ -23,32 +24,32 @@ class Nav extends Component {
             <div class="collapse navbar-collapse" id="navbarText">
               <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                 <li class="nav-item">
-                  <a class="nav-link active" aria-current="page" href="#">
+                  <Link to="/" class="nav-link active" aria-current="page">
                     Home
-                  </a>
+                  </Link>
                 </li>
 
                 <li class="nav-item">
-                  <a class="nav-link" href="#">
+                  <Link to="/profile" class="nav-link">
                     Profile
-                  </a>
+                  </Link>
                 </li>
               </ul>
+              
               <span class="navbar-text">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                   <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="#">
+                    <Link to="/login" class="nav-link">
                       Login
-                    </a>
+                    </Link>
                   </li>
 
                   <li class="nav-item">
-                    <a class="nav-link" href="#">
+                    <Link to="/register" class="nav-link">
                       Register
-                    </a>
+                    </Link>
                   </li>
                 </ul>
-
               </span>
             </div>
           </div>
