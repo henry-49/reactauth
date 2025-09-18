@@ -1,5 +1,5 @@
 import React, { Component } from 'react'
-import { BrowserRouter as Router, Route, Routes, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 class Login extends Component {
   render() {
     return (
@@ -12,24 +12,23 @@ class Login extends Component {
 
             <form>
               <div class="mb-3">
-                <label for="exampleInputEmail1" class="form-label">
+                <label for="Email" class="form-label">
                   Email address
                 </label>
                 <input
                   type="email"
                   class="form-control"
-                  id="exampleInputEmail1"
-                  aria-describedby="emailHelp"
+                  placeholder="Enter your email"
                 />
               </div>
               <div class="mb-3">
-                <label for="exampleInputPassword1" class="form-label">
+                <label for="Password" class="form-label">
                   Password
                 </label>
                 <input
                   type="password"
                   class="form-control"
-                  id="exampleInputPassword1"
+                  placeholder="Enter your password"
                 />
               </div>
               <div id="emailHelp" class="form-text text-end">
@@ -38,7 +37,9 @@ class Login extends Component {
               <button type="submit" class="btn btn-primary">
                 Login
               </button>
-
+              <div id="emailHelp" class="form-text text-center">
+                Don't have an account ? <Link to="/register">Register Here</Link>
+              </div>
             </form>
           </div>
         </div>

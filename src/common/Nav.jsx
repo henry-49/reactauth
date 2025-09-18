@@ -7,9 +7,9 @@ class Nav extends Component {
       <div>
         <nav class="navbar navbar-expand-lg  navbar-dark bg-dark">
           <div class="container-fluid">
-            <a class="navbar-brand" href="#">
-              Tech Guru Consult
-            </a>
+            <Link to="/" class="navbar-brand">
+              TechGuruConsult
+            </Link>
             <button
               class="navbar-toggler"
               type="button"
@@ -35,7 +35,7 @@ class Nav extends Component {
                   </Link>
                 </li>
               </ul>
-              
+
               <span class="navbar-text">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                   <li class="nav-item">
