@@ -1,6 +1,33 @@
 import React, { Component } from 'react'
 import { Link } from "react-router-dom";
+import axios from "axios";
 class Login extends Component {
+
+  state = {
+    email: '',
+    password: '',
+    message: ''
+  }
+
+  // Login Form Submit
+  handleLogin = (e) => {
+    e.preventDefault();
+    // const { email, password } = this.state;
+
+    const data = {
+      email: this.state.email,
+      password: this.state.password
+    }
+    
+    axios.post('/login', data)
+      .then((response) => {
+        console.log(response);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }
+
   render() {
     return (
       <div>
@@ -10,7 +37,7 @@ class Login extends Component {
           <div class="jumbotron bg-light col-lg-4 p-5 offset-lg-4">
             <h3 class="text-center jumbotron-title display-5">Login Account</h3>
 
-            <form>
+            <form onSubmit={this.handleLogin}>
               <div class="mb-3">
                 <label for="Email" class="form-label">
                   Email address
@@ -18,9 +45,13 @@ class Login extends Component {
                 <input
                   type="email"
                   class="form-control"
+                  name="email"
                   placeholder="Enter your email"
+                  required
+                  onChange={(e) => this.setState({ email: e.target.value })}
                 />
               </div>
+
               <div class="mb-3">
                 <label for="Password" class="form-label">
                   Password
@@ -28,15 +59,21 @@ class Login extends Component {
                 <input
                   type="password"
                   class="form-control"
+                  name="password"
                   placeholder="Enter your password"
+                  required
+                  onChange={(e) => this.setState({ password: e.target.value })}
                 />
               </div>
+
               <div id="emailHelp" class="form-text text-end">
                 Forget Password ? <Link to="/forget">Click Here</Link>
               </div>
+
               <button type="submit" class="btn btn-primary">
                 Login
               </button>
+
               <div id="emailHelp" class="form-text text-center">
                 Don't have an account ? <Link to="/register">Register Here</Link>
               </div>

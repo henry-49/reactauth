@@ -3,6 +3,12 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import Header from './common/Header';
 import reportWebVitals from './reportWebVitals';
+import axios from 'axios';
+
+// set main base url
+axios.defaults.baseURL = 'http://localhost:8000/api';
+// axios.defaults.headers.common['Authorization'] = 'Bearer '+localStorage.getItem('token');
+// axios.defaults.headers.post['Content-Type'] = 'application/json';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
