@@ -39,8 +39,8 @@ import axios from "axios";
 
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
+            <Route path="/login" element={<Login user={this.state.user} setUser={this.setUser} />} />
+            <Route path="/register" element={<Register user={this.state.user} setUser={this.setUser} />} />
             <Route path="/profile" element={<Profile user={this.state.user} />} />
             <Route path="/forget" element={<ForgetPassword />} />
           </Routes>
