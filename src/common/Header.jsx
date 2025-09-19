@@ -18,7 +18,7 @@ import axios from "axios";
         // Fetch user data from an API or local storage
        axios.get('/user')
              .then((response) => {
-                this.setState(response.data);
+                this.setState({ user: response.data });
              })
              .catch((error) => {
                console.log(error);
@@ -41,7 +41,7 @@ import axios from "axios";
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
-            <Route path="/profile" element={<Profile />} />
+            <Route path="/profile" element={<Profile user={this.state.user} />} />
             <Route path="/forget" element={<ForgetPassword />} />
           </Routes>
 
