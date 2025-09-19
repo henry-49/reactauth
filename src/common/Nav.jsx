@@ -1,8 +1,62 @@
 import React, { Component } from 'react'
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 
 class Nav extends Component {
+
+    state = {
+      loggedOut: ''
+    }
+
+    logout = () => {
+      //  localStorage.clear();
+      localStorage.removeItem("token");
+      this.props.setUser({});
+    }
+
   render() {
+    let buttons;
+    let profile;
+
+    if (localStorage.getItem("token")) {
+      buttons = (
+        <div onClick={this.logout}>
+          <Link to="/" class="nav-link">
+            Logout
+          </Link>
+        </div>
+      );
+      profile = (
+        <div>
+          <Link to="/profile" class="nav-link">
+            Profile
+          </Link>
+        </div>
+      );
+    } else {
+      buttons = (
+        <div>
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <Link to="/login" class="nav-link">
+                Login
+              </Link>
+            </li>
+
+            <li class="nav-item">
+              <Link to="/register" class="nav-link">
+                Register
+              </Link>
+            </li>
+          </ul>
+        </div>
+      );
+    }
+
+    // After Logout Redirect to Home Page
+    if (this.state.loggedOut) {
+      return <Navigate to={"/"} />;
+    }
+
     return (
       <div>
         <nav class="navbar navbar-expand-lg  navbar-dark bg-dark">
@@ -29,28 +83,10 @@ class Nav extends Component {
                   </Link>
                 </li>
 
-                <li class="nav-item">
-                  <Link to="/profile" class="nav-link">
-                    Profile
-                  </Link>
-                </li>
+                <li class="nav-item">{profile}</li>
               </ul>
 
-              <span class="navbar-text">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                  <li class="nav-item">
-                    <Link to="/login" class="nav-link">
-                      Login
-                    </Link>
-                  </li>
-
-                  <li class="nav-item">
-                    <Link to="/register" class="nav-link">
-                      Register
-                    </Link>
-                  </li>
-                </ul>
-              </span>
+              <span class="navbar-text">{buttons}</span>
             </div>
           </div>
         </nav>
