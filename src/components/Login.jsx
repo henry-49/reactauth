@@ -1,12 +1,13 @@
 import React, { Component } from 'react'
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import axios from "axios";
 class Login extends Component {
 
   state = {
     email: '',
     password: '',
-    message: ''
+    message: '',
+    loggedIn: false
   }
 
   // Login Form Submit
@@ -21,7 +22,12 @@ class Login extends Component {
     
     axios.post('/login', data)
       .then((response) => {
-        console.log(response);
+        localStorage.setItem('token', response.data.token);
+        this.setState({
+          loggedIn: true,
+          message: response.data.message
+        })
+        this.props.setUser(response.data.user);
       })
       .catch((error) => {
         console.log(error);
@@ -29,6 +35,12 @@ class Login extends Component {
   }
 
   render() {
+
+    // After Login Redirect to Profile Page
+    if (this.state.loggedIn) {
+      return <Navigate to={"/profile"} />;
+    }
+
     return (
       <div>
         {" "}

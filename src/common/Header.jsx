@@ -6,14 +6,36 @@ import Login from '../components/Login';
 import  Register from '../components/Register';
 import Profile from '../components/Profile';
 import ForgetPassword from "../components/ForgetPassword";
+import axios from "axios";
 
  class Header extends Component {
+
+    state = {
+        user: {}
+    }
+
+    componentDidMount() {
+        // Fetch user data from an API or local storage
+       axios.get('/user')
+             .then((response) => {
+                this.setState(response.data);
+             })
+             .catch((error) => {
+               console.log(error);
+             })
+    }
+
+
+    setUser = (user) => {
+        this.setState({ user: user });
+    }
+
   render() {
     return (
       <Router> 
         <div>
 
-          <Nav />
+          <Nav user={this.state.user} setUser={this.setUser} />
 
           <Routes>
             <Route path="/" element={<Home />} />
