@@ -30,15 +30,25 @@ class Login extends Component {
         this.props.setUser(response.data.user);
       })
       .catch((error) => {
-        console.log(error);
+        this.setState({ message: error.response.data.message });
       });
   }
 
   render() {
-
+    
     // After Login Redirect to Profile Page
     if (this.state.loggedIn) {
       return <Navigate to={"/profile"} />;
+    }
+
+    // Show Error Message
+    let error = "";
+    if (this.state.message) {
+      error = (
+        <div className="alert alert-danger" role="alert">
+          {this.state.message}
+        </div>
+      );
     }
 
     return (
@@ -50,6 +60,7 @@ class Login extends Component {
             <h3 class="text-center jumbotron-title display-5">Login Account</h3>
 
             <form onSubmit={this.handleLogin}>
+              {error}
               <div class="mb-3">
                 <label for="Email" class="form-label">
                   Email address
@@ -87,7 +98,8 @@ class Login extends Component {
               </button>
 
               <div id="emailHelp" class="form-text text-center">
-                Don't have an account ? <Link to="/register">Register Here</Link>
+                Don't have an account ?{" "}
+                <Link to="/register">Register Here</Link>
               </div>
             </form>
           </div>
