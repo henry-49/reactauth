@@ -35,11 +35,15 @@ class Login extends Component {
   }
 
   render() {
-    
-    // After Login Redirect to Profile Page
-    if (this.state.loggedIn) {
+
+    if(localStorage.getItem("token")){
       return <Navigate to={"/profile"} />;
     }
+
+    // After Login Redirect to Profile Page
+    // if (this.state.loggedIn) {
+    //   return <Navigate to={"/profile"} />;
+    // }
 
     // Show Error Message
     let error = "";
